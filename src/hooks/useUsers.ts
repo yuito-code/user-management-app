@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { User } from "../types";
 import { getUsers, createUser, updateUser, deleteUser } from "../services/userApi";
 
@@ -6,6 +6,8 @@ export const useUsers = () => {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deletingUserId, setDeletingUserId] = useState<number | null>(null);
+  const isDeletingRef = useRef(false);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -62,17 +64,32 @@ export const useUsers = () => {
     }
   };
 
-  const handleDeleteUser = async (id: number) => {
+  const handleDeleteUser = async (id: number): Promise<boolean> => {
+    if (isDeletingRef.current) return false;
+
+    isDeletingRef.current = true;
     setError("");
+    setDeletingUserId(id);
+
     try {
       await deleteUser(id);
 
       setUsers((prevUsers) =>
         prevUsers.filter((user) => user.id !== id)
       );
+
+      return true;
     } catch (error) {
       console.error(error);
-      setError("ユーザーの削除に失敗しました");
+      setError(
+        error instanceof Error
+          ? error.message
+          : "ユーザーの削除に失敗しました"
+      );
+      return false;
+    } finally {
+      isDeletingRef.current = false;
+      setDeletingUserId(null);
     }
   };
 
@@ -80,6 +97,7 @@ export const useUsers = () => {
     users,
     loading,
     error,
+    deletingUserId,
     handleCreateUser,
     handleUpdateUser,
     handleDeleteUser,

@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 
 type UserListProps = {
   users: User[];
-  onDelete: (id: number) => void;
+  deletingUserId: number | null;
+  onDelete: (id: number) => Promise<void>;
 };
 
 const UserList = ({
   users,
+  deletingUserId,
   onDelete,
 }: UserListProps) => {
   if (users.length === 0) {
@@ -59,10 +61,11 @@ const UserList = ({
 
                     <button
                       type="button"
-                      onClick={() => onDelete(user.id)}
-                      className="rounded-md border border-gray-300 px-3 py-2 text-sm text-red-600 hover:bg-red-50"
+                      onClick={() => void onDelete(user.id)}
+                      disabled={deletingUserId !== null}
+                      className="rounded-md border border-gray-300 px-3 py-2 text-sm text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
                     >
-                      削除
+                      {deletingUserId === user.id ? "削除中..." : "削除"}
                     </button>
                   </div>
                 </td>

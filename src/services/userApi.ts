@@ -65,11 +65,25 @@ export const updateUser = async (
 }
 
 export const deleteUser = async (id: number): Promise<void> => {
-  const response = await fetch(`${API_URL}/${id}`, {
-    method: "DELETE",
-  });
+  try {
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "DELETE",
+    });
 
-  if(!response.ok) {
-    throw new Error('失敗');
+    if (!response.ok) {
+      throw new Error(
+        `ユーザーの削除に失敗しました（ステータス: ${response.status}）`
+      );
+    }
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error("サーバーに接続できないため、削除できませんでした", { cause: error });
+    }
+
+    if (error instanceof Error) {
+      throw error;
+    }
+
+    throw new Error("ユーザーの削除に失敗しました", { cause: error });
   }
 };

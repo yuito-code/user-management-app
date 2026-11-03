@@ -12,6 +12,7 @@ const Users = () => {
     users,
     loading,
     error,
+    deletingUserId,
     handleCreateUser,
     handleDeleteUser,
   } = useUsers();
@@ -30,6 +31,21 @@ const Users = () => {
   const filteredUsers = users.filter((user) =>
     user.name.toLowerCase().includes(name.toLowerCase())
   );
+
+  const handleDelete = async (id: number): Promise<void> => {
+    if (deletingUserId !== null) return;
+
+    const targetUser = users.find((user) => user.id === id);
+    if (!targetUser) return;
+
+    const confirmed = window.confirm(
+      `${targetUser.name}を削除しますか？`
+    );
+
+    if (!confirmed) return;
+
+    await handleDeleteUser(id);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -138,7 +154,8 @@ const Users = () => {
 
           <UserList
             users={filteredUsers}
-            onDelete={handleDeleteUser}
+            deletingUserId={deletingUserId}
+            onDelete={handleDelete}
           />
         </section>
       </main>
