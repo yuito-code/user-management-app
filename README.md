@@ -2,8 +2,8 @@
 
 <p align="center"> React + TypeScriptを使用して作成したユーザー管理Webアプリケーション </p>
 
+<hr>
 <img width="1440" height="1492" alt="image" src="https://github.com/user-attachments/assets/1b14b64f-ba78-48ff-88de-4a684abe5c21" />
-
 
 <hr>
 
