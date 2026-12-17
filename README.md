@@ -1,8 +1,8 @@
 <h1 align="center">User Management App</h1>
 
-<p align="center">React + TypeScript で作成した、ユーザー情報を管理する Web アプリケーション（学習用の個人開発）</p>
+<p align="center">React + TypeScript で作成した、ユーザー情報を管理する Web アプリケーション</p>
 
-<img width="1440" height="1492" alt="ユーザー管理システムの画面" src="https://github.com/user-attachments/assets/1b14b64f-ba78-48ff-88de-4a684abe5c21" />
+<img alt="ホーム画面" src="docs/images/home.png" />
 
 ---
 
@@ -25,6 +25,16 @@ API を呼び出す処理と画面の処理を分けて、役割がはっきり�
 | ユーザー詳細 | `/users/:id` | 1人分の情報をプロフィールカード形式で表示 |
 | ユーザー編集 | `/users/:id/edit` | 名前とメールアドレスを編集して保存。保存後は一覧に戻る |
 | 404 | 上記以外 | ページが見つからないときの表示 |
+
+### スクリーンショット
+
+| ログイン | ユーザー一覧 |
+|---|---|
+| <img alt="ログイン画面" src="docs/images/login.png" /> | <img alt="ユーザー一覧画面" src="docs/images/users.png" /> |
+
+| ユーザー詳細 | ユーザー編集 |
+|---|---|
+| <img alt="ユーザー詳細画面" src="docs/images/user-detail.png" /> | <img alt="ユーザー編集画面" src="docs/images/user-edit.png" /> |
 
 ---
 
