@@ -57,7 +57,7 @@ const Home = () => {
         </section>
       </main>
 
-      <footer className="home-fotter">
+      <footer className="home-footer">
         <p>© User Management System</p>
       </footer>
     </div>

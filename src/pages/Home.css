@@ -113,6 +113,12 @@
   text-align: center;
 }
 
+.home-footer {
+  padding: 24px 20px;
+  border-top: 1px solid #eeeeee;
+  text-align: center;
+}
+
 .home-footer p {
   margin: 0;
   color: #888888;
