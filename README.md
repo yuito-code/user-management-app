@@ -2,6 +2,12 @@
 
 <p align="center">React + TypeScript で作成した、ユーザー情報を管理する Web アプリケーション</p>
 
+<p align="center">
+  <a href="https://user-management-app-dpvh.vercel.app">🔗 公開URL（デモ）：https://user-management-app-dpvh.vercel.app</a>
+</p>
+
+<p align="center">ログイン画面では、名前とメールアドレスに任意の値を入力するとログインできます。</p>
+
 <img alt="ホーム画面" src="docs/images/home.png" />
 
 ---
