@@ -58,7 +58,7 @@ const UserDetail = () => {
     <div className="min-h-screen bg-gray-50 text-gray-800">
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to ="/" className="text-xl font-semibold">
+          <Link to="/" className="text-xl font-semibold">
             User Management
           </Link>
 
@@ -72,55 +72,69 @@ const UserDetail = () => {
       </header>
 
       <main className="mx-auto w-full max-w-3xl px-6 py-8">
-        <div className="mb-6">
-          <p className="mb-2 text-sm text-gray-500">
-            <Link to="/users" className="text-sm text-gray-500">
-              ユーザー一覧
-            </Link>
-            {" / "}ユーザー詳細
-          </p>
+        {/* 一覧に戻る（矢印つきの文字リンク） */}
+        <Link
+          to="/users"
+          className="mb-6 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-blue-700"
+        >
+          <span aria-hidden="true">←</span>
+          ユーザー一覧に戻る
+        </Link>
 
-          <h1 className="text-2xl font-semibold">ユーザー詳細</h1>
-          <p className="mt-2 text-sm text-gray-500">
-            登録されているユーザー情報を確認できます。
-          </p>
-        </div>
+        {/* プロフィールカード */}
+        <section className="overflow-hidden rounded-xl bg-white shadow-md">
+          <div className="h-24 bg-linear-to-r from-blue-700 to-sky-500 px-6 pt-4">
+            <p className="text-sm font-medium tracking-wide text-white/90">
+              ユーザー詳細
+            </p>
+          </div>
+
+          <div className="px-6 pb-6">
+            <div className="-mt-10 flex flex-wrap items-end justify-between gap-4">
+              <div className="flex items-end gap-4">
+                <div
+                  aria-hidden="true"
+                  className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-blue-100 text-3xl font-semibold text-blue-700"
+                >
+                  {user.name.charAt(0)}
+                </div>
+
+                <h1 className="pb-2 text-2xl font-semibold">{user.name}</h1>
+              </div>
+
+              <Link
+                to={`/users/${user.id}/edit`}
+                className="rounded-full bg-blue-700 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-800"
+              >
+                ✎ プロフィールを編集
+              </Link>
+            </div>
+
+            <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-lg bg-gray-50 p-4">
+                <dt className="text-xs font-medium text-gray-500">
+                  ユーザーID
+                </dt>
+                <dd className="mt-1 font-medium">#{user.id}</dd>
+              </div>
+
+              <div className="rounded-lg bg-gray-50 p-4">
+                <dt className="text-xs font-medium text-gray-500">
+                  メールアドレス
+                </dt>
+                <dd className="mt-1 break-all">
+                  <a
+                    href={`mailto:${user.email}`}
+                    className="text-blue-700 hover:underline"
+                  >
+                    {user.email}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
       </main>
-
-      <section className="rounded-lg border border-gray-200 bg-white p-6">
-        <dl className="divider-y divide-amber-200-gray-100">
-          <div className="py-4">
-            <dt className="text-sm text-gray-500">ユーザーID</dt>
-            <dd className="mt-1 font-medium">{user.id}</dd>
-          </div>
-
-          <div className="py-4">
-            <dt className="text-sm text-gray-500">名前</dt>
-            <dd className="mt-1 font-medium">{user.name}</dd>
-          </div>
-
-          <div className="py-4">
-            <dt className="text-sm text-gray-500">メールアドレス</dt>
-            <dd className="mt-1">{user.email}</dd>
-          </div>
-        </dl>
-
-        <div className="mt-6 flex flex-wrap gap-3 border-t border-gray-100 pt-5">
-          <Link
-            to={`/users/${user.id}/edit`}
-            className="rounded-md bg-blue-400 px-4 py-2 text-sm font-medium text-white hover:bg-blue-450"
-          >
-            編集する
-          </Link>
-
-          <Link
-            to="/users"
-            className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-          >
-            一覧に戻る
-          </Link>
-        </div>
-      </section>
     </div>
   )
 };
