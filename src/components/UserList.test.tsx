@@ -41,6 +41,16 @@ describe("UserList", () => {
     expect(screen.getAllByRole("link", { name: "編集" })).toHaveLength(2);
   });
 
+  it("詳細リンクは各ユーザーの詳細ページへ移動する", () => {
+    renderUserList();
+
+    const detailLinks = screen.getAllByRole("link", { name: "詳細" });
+
+    expect(detailLinks).toHaveLength(2);
+    expect(detailLinks[0]).toHaveAttribute("href", "/users/1");
+    expect(detailLinks[1]).toHaveAttribute("href", "/users/2");
+  });
+
   it("削除ボタンを押すと対象ユーザーIDを削除処理へ渡す", async () => {
     const user = userEvent.setup();
     const onDelete = vi.fn<(id: number) => Promise<void>>().mockResolvedValue(undefined);

@@ -27,7 +27,7 @@ const UserList = ({
           <tr className="border-b border-gray-200 bg-gray-50 text-gray-600">
             <th className="px-4 py-3 font-medium">名前</th>
             <th className="px-4 py-3 font-medium">メールアドレス</th>
-            <th className="px-4 py-3 font-medium">操作</th>
+            <th className="px-4 py-3 text-right font-medium">操作</th>
           </tr>
         </thead>
 
@@ -52,6 +52,13 @@ const UserList = ({
 
                 <td className="px-4 py-4">
                   <div className="flex justify-end gap-2">
+                    <Link
+                      to={`/users/${user.id}`}
+                      className="rounded-md bg-blue-50 px-3 py-2 text-sm text-blue-700 hover:bg-blue-100"
+                    >
+                      詳細
+                    </Link>
+
                     <Link
                       to={`/users/${user.id}/edit`}
                       className="rounded-md border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100"
