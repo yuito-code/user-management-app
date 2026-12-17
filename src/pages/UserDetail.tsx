@@ -122,14 +122,7 @@ const UserDetail = () => {
                 <dt className="text-xs font-medium text-gray-500">
                   メールアドレス
                 </dt>
-                <dd className="mt-1 break-all">
-                  <a
-                    href={`mailto:${user.email}`}
-                    className="text-blue-700 hover:underline"
-                  >
-                    {user.email}
-                  </a>
-                </dd>
+                <dd className="mt-1 break-all font-medium">{user.email}</dd>
               </div>
             </dl>
           </div>
