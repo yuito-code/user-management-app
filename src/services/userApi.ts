@@ -45,16 +45,17 @@ export const createUser = async (
 
 export const updateUser = async (
   id: number,
-  name: string
+  name: string,
+  email?: string
 ): Promise<User> => {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      name,
-    }),
+    body: JSON.stringify(
+      email === undefined ? { name } : { name, email }
+    ),
   });
 
   if(!response.ok) {

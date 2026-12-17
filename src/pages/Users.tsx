@@ -3,10 +3,16 @@ import { useUsers } from "../hooks/useUsers"
 import UserList from "../components/UserList";
 import UserForm from "../components/UserForm";
 import { useUserContext } from "../context/UserContext";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import type { User } from "../types";
 
 const Users = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // 編集画面から戻ってきたときに受け取る、更新後のユーザー
+  const updatedUser = (location.state as { updatedUser?: User } | null)
+    ?.updatedUser;
 
   const {
     users,
@@ -28,7 +34,12 @@ const Users = () => {
     return <Navigate to="/login" replace />;
   }
 
-  const filteredUsers = users.filter((user) =>
+  // テスト用APIは更新内容を保存しないため、受け取った更新内容を一覧に反映する
+  const displayUsers = updatedUser
+    ? users.map((user) => (user.id === updatedUser.id ? updatedUser : user))
+    : users;
+
+  const filteredUsers = displayUsers.filter((user) =>
     user.name.toLowerCase().includes(name.toLowerCase())
   );
 
@@ -104,6 +115,12 @@ const Users = () => {
             ユーザー情報の確認、追加、編集、削除ができます。
           </p>
         </div>
+
+        {updatedUser && (
+          <p className="mb-4 rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">
+            {updatedUser.name}さんの情報を更新しました
+          </p>
+        )}
 
         {loading && (
           <p className="mb-4 text-sm text-gray-500">
