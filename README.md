@@ -1,88 +1,148 @@
-<h1 align="center">user-management-app</h1>
+<h1 align="center">User Management App</h1>
 
-<p align="center"> React + TypeScriptを使用して作成したユーザー管理Webアプリケーション </p>
+<p align="center">React + TypeScript で作成した、ユーザー情報を管理する Web アプリケーション（学習用の個人開発）</p>
 
-<hr>
-<img width="1440" height="1492" alt="image" src="https://github.com/user-attachments/assets/1b14b64f-ba78-48ff-88de-4a684abe5c21" />
+<img width="1440" height="1492" alt="ユーザー管理システムの画面" src="https://github.com/user-attachments/assets/1b14b64f-ba78-48ff-88de-4a684abe5c21" />
 
-<hr>
+---
 
-<h2>📌 概要</h2>
+## 📌 概要
 
-<p> REST APIを利用して、ユーザー情報の取得・登録・更新・削除（CRUD）を実装したWebアプリケーションです。 </p>
+公開されている REST API（JSONPlaceholder）を使い、ユーザー情報の一覧・検索・登録・編集・削除（CRUD）ができる管理画面を作りました。
 
-<p> ReactでのAPI通信、状態管理、コンポーネント分割、カスタムフックなどを学習することを目的として開発しました。 </p>
+React での API 通信、状態管理、コンポーネント分割、カスタム Hooks、テストの書き方を身につけることを目的に開発しています。
+API を呼び出す処理と画面の処理を分けて、役割がはっきりした構成になるよう意識しました。
 
-<hr>
+---
 
-<h2>🚀 使用技術</h2>
+## 🖥️ 画面一覧
 
-<ul> <li><strong>React</strong>：UI開発</li> <li><strong>TypeScript</strong>：型安全な開発</li> <li><strong>Vite</strong>：開発環境・ビルド</li> <li><strong>Fetch API</strong>：API通信</li> <li><strong>REST API</strong>：ユーザーデータの取得・操作</li> <li><strong>Git / GitHub</strong>：バージョン管理</li> </ul>
+| 画面 | URL | 内容 |
+|---|---|---|
+| ホーム | `/` | アプリの紹介と主な機能の案内 |
+| ログイン | `/login` | 名前とメールアドレスを入力してログイン |
+| ユーザー一覧 | `/users` | 一覧表示・名前で検索・新規登録・削除。ログインしていないとログイン画面へ移動 |
+| ユーザー詳細 | `/users/:id` | 1人分の情報をプロフィールカード形式で表示 |
+| ユーザー編集 | `/users/:id/edit` | 名前とメールアドレスを編集して保存。保存後は一覧に戻る |
+| 404 | 上記以外 | ページが見つからないときの表示 |
 
-<hr>
+---
 
-<h2>✨ 主な機能</h2>
+## ✨ 主な機能
 
-<ul> <li>👤 ユーザー一覧の取得</li> <li>➕ ユーザー登録</li> <li>✏️ ユーザー情報の更新</li> <li>🗑️ ユーザー削除</li> <li>🔍 ユーザー検索</li> <li>⏳ ローディング表示</li> <li>⚠️ エラー表示</li> </ul>
+- 👤 ユーザー一覧の表示（API から取得）
+- 🔍 名前による絞り込み検索
+- ➕ ユーザーの新規登録（未入力チェックあり）
+- 📄 ユーザー詳細の表示
+- ✏️ ユーザー情報の編集（未入力チェック、保存中のボタン無効化）
+- 🗑️ ユーザーの削除（確認ダイアログ、二重削除の防止）
+- 🔐 ログイン状態による画面の出し分け（Context API で管理）
+- ⏳ 読み込み中・⚠️ エラー時のメッセージ表示
 
-<hr>
+---
 
-<h2>🛠️ 実装で意識した点</h2>
+## 🚀 使用技術
 
-<h3>1. API処理の分離</h3>
+| 分類 | 技術 |
+|---|---|
+| 言語 | TypeScript |
+| フロントエンド | React 19、React Router |
+| スタイル | Tailwind CSS v4、CSS |
+| API 通信 | Fetch API（async / await） |
+| テスト | Vitest、React Testing Library |
+| 開発環境 | Vite、ESLint |
+| バージョン管理 | Git / GitHub |
 
-<p> API通信の処理を <code>services/userApi.ts</code> にまとめ、UI側の処理と分離しました。 </p>
+---
 
-<pre> UI ↓ useUsers ↓ userApi ↓ REST API </pre>
+## 🛠️ 実装で意識した点
 
-<h3>2. コンポーネント分割</h3>
+### 1. API 処理と画面の分離
 
-<p>画面の役割に応じてコンポーネントを分割しています。</p>
+API 通信は `services/userApi.ts` にまとめ、画面のコンポーネントから直接 `fetch` を書かないようにしました。
+状態管理はカスタム Hooks（`useUsers`）にまとめています。
 
-<ul> <li><code>UserList.tsx</code>：ユーザー一覧・更新・削除</li> <li><code>UserForm.tsx</code>：ユーザー登録フォーム</li> </ul>
+```
+画面（pages / components）
+  ↓
+カスタム Hooks（hooks/useUsers.ts）
+  ↓
+API クライアント（services/userApi.ts）
+  ↓
+REST API（JSONPlaceholder）
+```
 
-<h3>3. カスタムフック</h3>
+### 2. エラー処理
 
-<p> <code>useUsers.ts</code> を作成し、ユーザー情報の状態管理やAPI処理をまとめています。 </p>
+- HTTP エラー（ステータスコード付き）と、通信できないとき（ネットワークエラー）とで、表示するメッセージを分けています。
+- 削除に失敗したときは一覧をそのまま残し、もう一度削除できるようにしています。
 
-<h3>4. TypeScript</h3>
+### 3. 二重操作の防止
 
-<p> ユーザー情報やコンポーネントのPropsに型を定義し、型安全性を意識して実装しています。 </p>
+- 削除中はすべての削除ボタンを押せないようにし、`useRef` で処理中かどうかを持つことで、同じ削除が二重に送られないようにしました。
+- 編集画面でも、保存中は保存ボタンを押せないようにしています。
 
-<hr>
+### 4. テスト用 API の制約への対応
 
-<h2>🌐 API</h2>
+JSONPlaceholder は登録・更新しても実際にはデータが保存されません。
+そのまま一覧に戻ると変更が消えたように見えるため、編集画面から一覧へ移るときに更新後のデータを渡し、一覧に反映するようにしました。
 
-<p> <strong>JSONPlaceholder</strong> のREST APIを使用しています。 </p>
+### 5. 型定義
 
-<ul> <li><strong>GET</strong>：ユーザー取得</li> <li><strong>POST</strong>：ユーザー登録</li> <li><strong>PATCH</strong>：ユーザー更新</li> <li><strong>DELETE</strong>：ユーザー削除</li> </ul>
+ユーザー情報（`User`）やコンポーネントの Props に型を付け、受け渡すデータの形を明確にしています。
 
-<hr>
+---
 
-<h2>📂 プロジェクト構成</h2>
+## 🧪 テスト
 
-<pre> src/ │ ├── components/ │ ├── UserForm.tsx │ └── UserList.tsx │ ├── hooks/ │ └── useUsers.ts │ ├── services/ │ └── userApi.ts │ ├── types/ │ └── index.ts │ └── App.tsx </pre>
+Vitest と React Testing Library で、4ファイル・20件のテストを書いています。
+API の呼び出しは `vi.mock` で差し替え、実際の通信をせずに確認しています。
 
-<h3>各フォルダの役割</h3>
+| ファイル | 確認している内容 |
+|---|---|
+| `services/userApi.test.ts` | 削除 API の成功、HTTP エラー、ネットワークエラー時の動き |
+| `hooks/useUsers.test.tsx` | 削除の成功・失敗時の状態、二重呼び出しの防止 |
+| `components/UserList.test.tsx` | 一覧の表示、詳細リンクの行き先、削除中のボタン無効化 |
+| `pages/Users.test.tsx` | 削除確認ダイアログ、エラーメッセージの表示、二重操作の防止 |
 
-<ul> <li><strong>components</strong>：画面を構成するUIコンポーネント</li> <li><strong>hooks</strong>：カスタムフック・状態管理</li> <li><strong>services</strong>：API通信処理</li> <li><strong>types</strong>：TypeScriptの型定義</li> </ul>
+```bash
+npm test
+```
 
-<hr>
+---
 
-<h2>💻 開発環境</h2>
+## 📂 フォルダ構成
 
-<pre> npm install npm run dev </pre>
+```
+src/
+├── components/   # 画面の部品（UserList, UserForm）
+├── context/      # ログイン状態の管理（UserContext）
+├── hooks/        # カスタム Hooks（useUsers, useUser）
+├── pages/        # 各画面（Home, Login, Users, UserDetail, EditUser, NotFound）
+├── services/     # API 通信（userApi）
+├── types.ts      # 型定義
+├── App.tsx       # ルーティング
+└── main.tsx
+```
 
-<p> ローカル環境で起動後、ブラウザから表示されたURLにアクセスしてください。 </p>
+---
 
-<hr>
+## 💻 起動方法
 
-<h2>🔗 GitHub</h2>
+```bash
+npm install
+npm run dev      # 開発用サーバーを起動
+npm test         # テストを実行
+npm run build    # 型チェックと本番用ビルド
+```
 
-<p> <a href="https://github.com/yuito-code/user-management-app"> https://github.com/yuito-code/user-management-app</a> </p>
+起動後、ターミナルに表示された URL（例：`http://localhost:5173`）をブラウザで開いてください。
 
-<hr>
+---
 
-<h2>📚 今後の改善</h2>
+## 📚 今後の課題
 
-<ul> <li>入力値のバリデーション</li> <li>UI / UXの改善</li> <li>認証機能の追加</li> <li>実際のバックエンドAPIとの連携</li> </ul>
+- ログインは画面上の仮の仕組みです（入力した名前とメールアドレスを保持するだけ）。実際の認証（トークンなど）は今後の課題です。
+- JSONPlaceholder はデータを保存しないため、実際のバックエンド（例：Laravel など）の API と連携したいと考えています。
+- 登録・編集など、削除以外の処理のテストを増やす予定です。
+- メールアドレスの形式チェックなど、入力チェックを強化する予定です。
